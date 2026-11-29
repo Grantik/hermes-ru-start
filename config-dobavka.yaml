@@ -1,0 +1,21 @@
+# Куски config.yaml, которые включают русский голос и расшифровку.
+# ustanovit.sh прописывает их сам через `hermes config set`; этот файл — для справки и ручной настройки.
+# ~ ниже — домашняя папка; в настоящем config.yaml пиши полный путь (ustanovit.sh так и делает).
+
+stt:
+  enabled: true
+  provider: local_command
+  language: ru
+# + в ~/.hermes/.env:
+# HERMES_LOCAL_STT_COMMAND='~/.hermes/tools/rasshifrovka/venv/bin/python ~/.hermes/tools/rasshifrovka/stt.py {input_path} --output_dir {output_dir} --language {language} --model {model}'
+
+tts:
+  provider: silero
+  use_gateway: false
+  providers:
+    silero:
+      type: command
+      command: ~/.hermes/tools/golos/say.sh {input_path} {output_path} xenia
+      output_format: ogg
+      voice_compatible: true
+      timeout: 300

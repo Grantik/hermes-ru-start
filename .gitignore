@@ -1,0 +1,6 @@
+venv/
+*.pt
+*.part
+whisper/
+__pycache__/
+.DS_Store
